@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon-Aware AI Training Optimizer | Tamil Nadu Grid</title>
+    <meta name="description"
+        content="ML-powered carbon-aware training optimization framework with predictive recommendations">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+    <div class="floating-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">🌿</span>
+                <div class="logo-text">
+                    <h1>Carbon Optimizer</h1>
+                    <span class="tagline">ML-Powered Training • Tamil Nadu Grid • 920 gCO₂/kWh</span>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">Dashboard</a>
+                <a href="#recommend" class="nav-link" data-section="recommend">🎯 AI Recommend</a>
+                <a href="#train" class="nav-link" data-section="train">Train</a>
+                <a href="#analysis" class="nav-link" data-section="analysis">Analysis</a>
+                <a href="#leaderboard" class="nav-link" data-section="leaderboard">Leaderboard</a>
+                <div class="nav-actions">
+                    <button class="btn-icon-action" id="btn-refresh" title="Refresh Data">
+                        🔄
+                    </button>
+                    <button class="btn-download" id="btn-download-excel" title="Download Excel">
+                        📥 Export
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Hero Stats -->
+        <section id="dashboard" class="hero-stats">
+            <div class="stat-card glass animate-in" style="--delay: 0">
+                <div class="stat-icon">🔬</div>
+                <div class="stat-value" id="stat-total-runs">0</div>
+                <div class="stat-label">Training Runs</div>
+                <div class="stat-trend positive">Research Data</div>
+            </div>
+            <div class="stat-card glass animate-in" style="--delay: 1">
+                <div class="stat-icon">🌿</div>
+                <div class="stat-value" id="stat-total-carbon">0</div>
+                <div class="stat-label">Total gCO₂</div>
+                <div class="stat-trend">Tamil Nadu Grid</div>
+            </div>
+            <div class="stat-card glass animate-in" style="--delay: 2">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-value" id="stat-energy">0</div>
+                <div class="stat-label">Total kWh</div>
+                <div class="stat-trend">Real Measurements</div>
+            </div>
+            <div class="stat-card glass animate-in" style="--delay: 3">
+                <div class="stat-icon">💚</div>
+                <div class="stat-value" id="stat-saved">0</div>
+                <div class="stat-label">gCO₂ Saveable</div>
+                <div class="stat-trend positive">Via Early Stopping</div>
+            </div>
+            <div class="stat-card glass animate-in" style="--delay: 4">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-value" id="stat-max-accuracy">0%</div>
+                <div class="stat-label">Best Accuracy</div>
+                <div class="stat-trend positive">Achieved</div>
+            </div>
+        </section>
+
+        <!-- Model Performance Overview -->
+        <section class="section">
+            <div class="section-header">
+                <h2>📊 Model Performance Overview</h2>
+                <p>Comparative analysis across all trained architectures</p>
+            </div>
+
+            <div class="model-overview-grid">
+                <!-- Model Cards Container -->
+                <div class="model-cards" id="model-cards">
+                    <!-- Populated by JavaScript -->
+                </div>
+
+                <!-- Comparison Chart -->
+                <div class="comparison-chart-card glass">
+                    <div class="chart-header">
+                        <h3>Accuracy vs Carbon</h3>
+                        <div class="chart-legend" id="scatter-legend"></div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="scatterChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ML-Powered Recommendation Engine -->
+        <section id="recommend" class="section highlight-section">
+            <div class="section-header">
+                <h2>🤖 AI-Powered Recommendation Engine</h2>
+                <p>Machine learning model trained on your data predicts optimal configurations</p>
+                <div class="ml-badge">
+                    <span class="badge-dot"></span>
+                    ML Model Active • Accuracy MAE: <span id="ml-accuracy-mae">--</span>%
+                </div>
+            </div>
+
+            <div class="recommend-grid-ml">
+                <!-- Input Panel -->
+                <div class="recommend-input glass">
+                    <h3>🎯 Find Optimal Configuration</h3>
+
+                    <div class="input-group">
+                        <label for="ml-model-select">Model Architecture</label>
+                        <select id="ml-model-select" class="select-input">
+                            <option value="ResNet-34">ResNet-34</option>
+                            <option value="ResNet-18">ResNet-18</option>
+                            <option value="Simple-CNN">Simple-CNN</option>
+                            <option value="MobileNet-V2">MobileNet-V2</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ml-target-accuracy">Target Accuracy (%)</label>
+                        <input type="range" id="ml-target-accuracy-slider" min="50" max="95" value="90" step="1">
+                        <div class="range-value">
+                            <input type="number" id="ml-target-accuracy" value="90" min="50" max="95" step="1">
+                            <span>%</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ml-max-carbon">Max Carbon Budget (optional)</label>
+                        <input type="number" id="ml-max-carbon" placeholder="e.g., 30 gCO₂" min="0" step="1">
+                    </div>
+
+                    <button class="btn-primary btn-ml-recommend" id="btn-ml-recommend">
+                        <span class="btn-text">🔮 Get AI Recommendation</span>
+                        <span class="btn-loader"></span>
+                    </button>
+
+                    <div class="model-insights" id="model-insights">
+                        <h4>📈 Model Insights</h4>
+                        <div class="insights-content" id="insights-content">
+                            Select a model to see insights
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Output Panel -->
+                <div class="recommend-output glass" id="ml-recommend-output">
+                    <div class="output-header">
+                        <h3>🎯 Optimal Configuration</h3>
+                        <span class="output-badge" id="ml-output-status">Ready</span>
+                    </div>
+
+                    <div class="recommendation-result" id="ml-recommendation-result">
+                        <div class="result-placeholder">
+                            <span class="placeholder-icon">🤖</span>
+                            <p>Configure your requirements and click "Get AI Recommendation"</p>
+                            <small>Our ML model will predict the optimal training parameters</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alternatives Panel -->
+                <div class="alternatives-panel glass" id="alternatives-panel">
+                    <h3>🔄 Alternative Configurations</h3>
+                    <div class="alternatives-list" id="alternatives-list">
+                        <div class="alt-placeholder">
+                            Alternatives will appear here after recommendation
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Training Configuration -->
+        <section id="train" class="section">
+            <div class="section-header">
+                <h2>🚀 Train Model</h2>
+                <p>Start carbon-aware training on CIFAR-10 with real-time monitoring</p>
+            </div>
+
+            <div class="training-grid">
+                <!-- Configuration Panel -->
+                <div class="training-config glass">
+                    <h3>Training Configuration</h3>
+
+                    <div class="config-row">
+                        <div class="input-group">
+                            <label for="model-select">Model Architecture</label>
+                            <select id="model-select" class="select-input">
+                                <option value="Simple-CNN" selected>Simple CNN (Fast)</option>
+                                <option value="ResNet-18">ResNet-18</option>
+                                <option value="ResNet-34">ResNet-34</option>
+                                <option value="ResNet-50">ResNet-50</option>
+                                <option value="MobileNet-V2">MobileNet-V2</option>
+                                <option value="EfficientNet-B0">EfficientNet-B0</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="precision-select">Precision</label>
+                            <select id="precision-select" class="select-input">
+                                <option value="FP32">FP32 (Full Precision)</option>
+                                <option value="FP16">FP16 (Mixed Precision)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="config-row">
+                        <div class="input-group">
+                            <label for="epochs-input">Epochs</label>
+                            <input type="number" id="epochs-input" value="10" min="1" max="200" step="1">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="batch-size-input">Batch Size</label>
+                            <select id="batch-size-input" class="select-input">
+                                <option value="32">32</option>
+                                <option value="64" selected>64</option>
+                                <option value="128">128</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="lr-input">Learning Rate</label>
+                            <select id="lr-input" class="select-input">
+                                <option value="0.01" selected>0.01</option>
+                                <option value="0.001">0.001</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="dataset-info">
+                        <span class="dataset-badge">📦 CIFAR-10</span>
+                        <span class="dataset-badge">🖼️ 50,000 Images</span>
+                        <span class="dataset-badge">📍 Tamil Nadu Grid</span>
+                    </div>
+
+                    <button class="btn-primary btn-train" id="btn-start-training">
+                        <span class="btn-text">Start Training</span>
+                        <span class="btn-icon">⚡</span>
+                    </button>
+                </div>
+
+                <!-- Progress Panel -->
+                <div class="training-progress glass">
+                    <h3>Training Progress</h3>
+
+                    <div class="progress-status" id="training-status">
+                        <div class="status-icon" id="status-icon">⏸️</div>
+                        <div class="status-text" id="status-text">Ready to train</div>
+                    </div>
+
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-label">
+                        <span id="progress-epoch">Epoch 0/0</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-value" id="metric-accuracy">--</div>
+                            <div class="metric-label">Accuracy</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="metric-loss">--</div>
+                            <div class="metric-label">Loss</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="metric-model">--</div>
+                            <div class="metric-label">Model</div>
+                        </div>
+                    </div>
+
+                    <!-- Live Training Chart -->
+                    <div class="live-chart-container">
+                        <canvas id="liveAccuracyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carbon-Accuracy Analysis -->
+        <section id="analysis" class="section">
+            <div class="section-header">
+                <h2>📈 Carbon-Accuracy Analysis</h2>
+                <p>Visualize training efficiency and find optimal stopping points</p>
+            </div>
+
+            <div class="charts-grid">
+                <!-- Accuracy vs Epochs by Model -->
+                <div class="chart-card glass">
+                    <div class="chart-header">
+                        <h3>Accuracy Curves by Model</h3>
+                        <span class="chart-badge">Epoch Progression</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="accuracyChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Carbon vs Accuracy Scatter -->
+                <div class="chart-card glass">
+                    <div class="chart-header">
+                        <h3>Carbon Cost vs Accuracy</h3>
+                        <span class="chart-badge">Pareto Frontier</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="carbonAccuracyChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- MCE Over Epochs -->
+                <div class="chart-card glass full-width">
+                    <div class="chart-header">
+                        <h3>Marginal Carbon Efficiency (MCE)</h3>
+                        <span class="chart-badge">Novel Metric</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="mceChart"></canvas>
+                    </div>
+                    <div class="chart-insight">
+                        <strong>MCE = ΔAccuracy / Energy per Epoch</strong>
+                        <p>Shows accuracy gain per unit energy. When MCE drops, training becomes carbon-inefficient.</p>
+                    </div>
+                </div>
+
+                <!-- Precision Comparison -->
+                <div class="chart-card glass">
+                    <div class="chart-header">
+                        <h3>FP32 vs FP16 Efficiency</h3>
+                        <span class="chart-badge">Precision Analysis</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="precisionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Model Comparison Bar -->
+                <div class="chart-card glass">
+                    <div class="chart-header">
+                        <h3>Model Carbon Footprint</h3>
+                        <span class="chart-badge">Comparison</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="modelCarbonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaderboard -->
+        <section id="leaderboard" class="section">
+            <div class="section-header">
+                <h2>🏆 Carbon Efficiency Leaderboard</h2>
+                <p>Training runs ranked by Accuracy/Energy efficiency</p>
+            </div>
+
+            <div class="leaderboard-card glass">
+                <table class="leaderboard-table" id="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Model</th>
+                            <th>Accuracy</th>
+                            <th>Carbon (gCO₂)</th>
+                            <th>Energy (kWh)</th>
+                            <th>Efficiency</th>
+                            <th>Epochs</th>
+                            <th>Precision</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+
+                <div class="leaderboard-empty" id="leaderboard-empty">
+                    <span class="empty-icon">📊</span>
+                    <p>No training runs recorded yet</p>
+                    <small>Run training sessions to populate the leaderboard</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formula Reference -->
+        <section class="section formulas">
+            <div class="section-header">
+                <h2>📐 Carbon Computation Reference</h2>
+                <p>Physics-correct formulas used in this framework</p>
+            </div>
+
+            <div class="formula-grid">
+                <div class="formula-card glass">
+                    <div class="formula-title">Carbon Emissions</div>
+                    <div class="formula">CO₂ = E<sub>kWh</sub> × 920 gCO₂/kWh</div>
+                    <div class="formula-note">Tamil Nadu electricity grid</div>
+                </div>
+                <div class="formula-card glass">
+                    <div class="formula-title">Accuracy Gain</div>
+                    <div class="formula">ΔA<sub>e</sub> = A<sub>e</sub> - A<sub>e-1</sub></div>
+                    <div class="formula-note">Per-epoch improvement</div>
+                </div>
+                <div class="formula-card glass">
+                    <div class="formula-title">Marginal Carbon Efficiency</div>
+                    <div class="formula">MCE<sub>e</sub> = ΔA<sub>e</sub> / E<sub>epoch</sub></div>
+                    <div class="formula-note">Novel metric (this project)</div>
+                </div>
+                <div class="formula-card glass">
+                    <div class="formula-title">Carbon Efficiency Ratio</div>
+                    <div class="formula">η = Accuracy / Total Carbon</div>
+                    <div class="formula-note">Higher is better</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-text">
+                <p><strong>Carbon-Aware Training Optimization Framework</strong></p>
+                <p>Real energy measurements • Tamil Nadu Grid (920 gCO₂/kWh) • ML-Powered Recommendations</p>
+            </div>
+            <div class="footer-note">
+                "Introducing a carbon-aware, empirically grounded training optimization framework with predictive ML recommendations."
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

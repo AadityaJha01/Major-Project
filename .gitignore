@@ -1,0 +1,20 @@
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# Datasets and large files
+data/cifar-10-python.tar.gz
+data/cifar-10-batches-py/
+
+# Virtual environment if any
+.venv/
+venv/
+env/
+.env
+
+# Environments
+.vscode/
+
+# Ignore backups if not needed
+data/backups/
